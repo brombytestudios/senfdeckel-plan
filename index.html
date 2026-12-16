@@ -79,7 +79,7 @@ a{color:var(--bolt)}
 .todo span.t{display:block}
 .todo small{display:block;font-size:.9375rem;line-height:1.5;color:var(--soft);margin-top:.15rem}
 .gain{font:600 1.1875rem/1.3 var(--num);color:var(--bolt);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.todo li:has(:checked) .t{color:var(--soft)}
+.todo li:has(> label :checked) .t{color:var(--soft)}
 
 .note{background:var(--panel);border-radius:8px;padding:1rem 1.15rem;margin:1.25rem 0 0}
 .note p{margin:.35rem 0}
@@ -157,6 +157,24 @@ footer::before{content:"";display:block;border-top:2px solid var(--line);margin-
   .gain{grid-column:3;text-align:left;margin-top:.25rem}
   dl{grid-template-columns:1fr}
 }
+
+.tiers{margin:0 0 1.1rem 6.8rem;max-width:27rem}
+.tiers .card{margin:0 0 .75rem;max-width:none}.tiers .card:last-child{margin-bottom:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.35rem;margin:0 0 .6rem;padding:0;border:0;min-width:0}
+.seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.seg.alle{max-width:27rem;margin:1.75rem 0 0}
+.seg.alle legend{position:static;width:auto;height:auto;clip-path:none;padding:0;margin-bottom:.4rem;font-weight:600}
+.seg label,.todo .seg label{display:block;position:relative;padding:0;cursor:pointer}
+.seg input,.todo .seg input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;background:none;cursor:pointer}
+.todo .seg input::after{content:none}
+.seg span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:2.75rem;height:100%;padding:.3rem .4rem;border:1px solid var(--mute);border-radius:6px;font-size:.9375rem;font-weight:600;line-height:1.25;text-align:center}
+.seg small,.todo .seg small{display:block;margin:0;font:600 .9375rem/1.25 var(--num);color:var(--soft);font-variant-numeric:tabular-nums}
+.seg label:hover span{border-color:var(--ink)}
+.seg input:checked+span{background:var(--bar);border-color:var(--bar);color:#12181b}
+.seg input:checked+span small{color:#12181b}
+.seg input:focus-visible+span{outline:3px solid var(--bolt);outline-offset:2px}
+.no-js .seg{display:none}
+@media (max-width:30rem){.tiers{margin-left:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.meter{display:none}body{padding:0}}
 </style>
@@ -167,19 +185,22 @@ footer::before{content:"";display:block;border-top:2px solid var(--line);margin-
   <h1>Senfdeckel_COW: Upgrade-Plan</h1>
   <p class="lead">Dein Sunder steht auf poe.ninja bei 312k DPS, ein Treffer macht 549k. Fünf starke Sunder-Titans liegen zwischen 310k und 522k, du bist also schon dabei. Mit den Schritten unten kommst du an allen fünf vorbei, und Stufe 1 kostet dich nur etwa 3,5 div.</p>
   <ol class="ladder" aria-label="Sunder-DPS nach jeder Stufe, Werte wie auf poe.ninja">
-    <li><span class="name">Heute</span><span class="track" style="--to:46.8"><i></i><b>312k</b></span></li>
-    <li><span class="name">Nach Stufe 1</span><span class="track" style="--to:71.3"><i></i><b>475k</b></span></li>
-    <li><span class="name">Nach Stufe 2</span><span class="track" style="--to:90.5"><i></i><b>603k</b></span></li>
-    <li><span class="name">Nach Stufe 3</span><span class="track" style="--to:100.0"><i></i><b>666k</b></span></li>
-    <li class="goal"><span class="name">Die fünf anderen</span><span class="track" style="--from:46.5;--to:78.4"><i></i><b>310k bis 522k</b></span></li>
+    <li><span class="name">Heute</span><span class="track" data-v="312" style="--to:46.3"><i></i><b>312k</b></span></li>
+    <li><span class="name">Nach Stufe 1</span><span class="track" data-st="1" style="--to:70.4"><i></i><b>474k</b></span></li>
+    <li><span class="name">Nach Stufe 2</span><span class="track" data-st="2" style="--to:89.3"><i></i><b>602k</b></span></li>
+    <li><span class="name">Nach Stufe 3</span><span class="track" data-st="3" style="--to:100.0"><i></i><b>674k</b></span></li>
+    <li class="goal"><span class="name">Die fünf anderen</span><span class="track" data-v="310 522" style="--from:46.0;--to:77.4"><i></i><b>310k bis 522k</b></span></li>
   </ol>
+  <fieldset class="seg alle"><legend>Einkäufe zeigen als</legend><label><input type="radio" name="t-alle" value="b" checked><span>Budget</span></label><label><input type="radio" name="t-alle" value="t"><span>Teuer</span></label><label><input type="radio" name="t-alle" value="p"><span>Perfekt</span></label></fieldset>
+  <p class="soft">Budget sind mittlere Rolls, die für den Plan reichen. Teuer sind gute Rolls. Perfekt ist fast das Maximum und oft gar nicht im Angebot. Balken und Leiste rechnen mit deiner Auswahl. Uniques ohne wichtige Rolls haben nur eine Suche.</p>
+  <p class="soft">Findest du nichts, senk im Trade zuerst die Werte unter „Für den Schaden“. Was unter „Muss drauf sein“ steht, brauchst du für Resis, Attribute oder den Schaden in der Leiste.</p>
   <p class="soft">Hak unten ab, was erledigt ist. Die Leiste unten rechnet Schaden, alle Resis und Attribute mit und warnt, wenn etwas fehlt. Dein Stand bleibt in diesem Browser gespeichert.</p>
 </header>
 
 <main>
 <section class="stage" aria-labelledby="s1">
   <h2 id="s1">Stufe 1: Das geht sofort</h2>
-  <p class="sum"><span>Kosten: <strong>ca. 3,5 div</strong></span><span>Danach: <strong>ca. 475k</strong></span></p>
+  <p class="sum"><span>Kosten: <strong>ca. 3,5 div</strong></span><span>Danach: <strong data-st="1">ca. 474k</strong></span></p>
   <figure class="sockets"><figcaption>Supports in Sunder, die bleiben alle so</figcaption>
     <ul class="row"><li class="gem d"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9GYXN0ZXJBdHRhY2tTdXBwb3J0R2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1824662136/FasterAttackSupportGem.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">Rapid Attacks II</li><li class="gem s"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9BZGRlZEhlZnRTdXBwb3J0R2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c80459854d/AddedHeftSupportGem.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">Heft</li><li class="gem s"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9CcnV0YWxpdHlTdXBwb3J0R2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b10dfe39fd/BrutalitySupportGem.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">Brutality II</li><li class="gem s"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9NZWxlZVBoeXNpY2FsRGFtYWdlU3VwcG9ydEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7e83346769/MeleePhysicalDamageSupportGem.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">Heavy Swing</li><li class="gem s"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9SYWdlZm9yZ2VkU3VwcG9ydEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/539dd94655/RageforgedSupportGem.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">Rageforged II</li></ul></figure>
   <ul class="todo">
@@ -204,10 +225,19 @@ footer::before{content:"";display:block;border-top:2px solid var(--line);margin-
 
 <section class="stage" aria-labelledby="s2">
   <h2 id="s2">Stufe 2: Sunder-Level und Level 90</h2>
-  <p class="sum"><span>Kosten: <strong>2,3 div und das Prism</strong></span><span>Danach: <strong>ca. 603k</strong></span></p>
+  <p class="sum"><span>Kosten: <strong>2,3 div und das Prism</strong></span><span>Danach: <strong data-st="2">ca. 602k</strong></span></p>
   <ul class="todo">
-    <li><label><input type="checkbox" data-id="prism" data-f="1.077"><span class="art"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvUHJpc21PZkJlbGllZiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2b712e8d07/PrismOfBelief.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="t"><strong>Prism of Belief mit +2 Sunder statt +1</strong><small>Den genauen Preis für diese Version musst du im Trade nachsehen.</small></span><span class="gain">+8 %</span></label>
-      <p class="buy"><a href="https://www.pathofexile.com/trade2/search/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22name%22%3A%22Prism%20of%20Belief%22%2C%22type%22%3A%22Diamond%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_448592698%7C49%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%5D%7D%5D%7D%7D" target="_blank" rel="noopener noreferrer">Prism mit +2 Sunder suchen</a></p>
+    <li><label><input type="checkbox" data-id="prism"><span class="art"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvUHJpc21PZkJlbGllZiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2b712e8d07/PrismOfBelief.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="t"><strong>Prism of Belief mit mehr Sunder statt +1</strong><small>Deins hat +1, ein Budget-Kauf lohnt hier also nicht. Das Maximum ist +3. Die Preise für diese Version musst du im Trade nachsehen.</small></span><span class="gain">+8 %</span></label>
+      <div class="tiers" data-for="prism"><fieldset class="seg"><legend>Preisklasse: Prism of Belief</legend><label><input type="radio" name="t-prism" value="t" checked><span>Teuer<small>+8 %</small></span></label><label><input type="radio" name="t-prism" value="p"><span>Perfekt<small>+16 %</small></span></label></fieldset>
+      <div class="card" data-t="t"><div class="ch"><span class="art"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvUHJpc21PZkJlbGllZiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2b712e8d07/PrismOfBelief.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><p><strong>Prism of Belief</strong><br>Teuer</p></div>
+        <h3>Muss drauf sein</h3><ul><li>+2 to Level of all Sunder Skills</li></ul>
+        
+        <p class="buy"><a href="https://www.pathofexile.com/trade2/search/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22name%22%3A%22Prism%20of%20Belief%22%2C%22type%22%3A%22Diamond%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_448592698%7C49%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%5D%7D%5D%7D%7D" target="_blank" rel="noopener noreferrer" class="main">Im Trade suchen</a></p></div>
+      <div class="card" data-t="p"><div class="ch"><span class="art"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvUHJpc21PZkJlbGllZiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2b712e8d07/PrismOfBelief.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><p><strong>Prism of Belief</strong><br>Perfekt</p></div>
+        <h3>Muss drauf sein</h3><ul><li>+3 to Level of all Sunder Skills</li></ul>
+        
+        <p class="buy"><a href="https://www.pathofexile.com/trade2/search/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22name%22%3A%22Prism%20of%20Belief%22%2C%22type%22%3A%22Diamond%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_448592698%7C49%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%5D%7D%5D%7D%7D" target="_blank" rel="noopener noreferrer" class="main">Im Trade suchen</a></p></div>
+    </div>
     </li>
     <li><label><input type="checkbox" data-id="gem20" data-f="1.077"><span class="art"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvU3VuZGVyU2tpbGxHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6bb45c7bb7/SunderSkillGem.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="t"><strong>Ab Level 90: Sunder auf Level 20</strong><small>Uncut Skill Gem Level 20, ca. 2,3 div.</small></span><span class="gain">+8 %</span></label></li>
     <li><label><input type="checkbox" data-id="behemoth" data-f="1.094"><span class="art"><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AreaDmgNode.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="t"><strong>Die nächsten 3 Level: Behemoth</strong><small>Zwei Punkte Area Damage, dann Behemoth. Gibt dazu etwas Leben, mehr Fläche und 10 % mehr Aftershocks.</small></span><span class="gain">+9 %</span></label>
@@ -221,23 +251,28 @@ footer::before{content:"";display:block;border-top:2px solid var(--line);margin-
 
 <section class="stage" aria-labelledby="s3">
   <h2 id="s3">Stufe 3: Ein neuer Hammer</h2>
-  <p class="sum"><span>Kosten: <strong>vom Markt abhängig</strong></span><span>Danach: <strong>ca. 666k</strong></span></p>
-  <p>The Hammer of Faith ist stark, schlägt aber 10 % langsamer. Ein guter Rare mit +5 Melee Skills ist besser, ein mittelmäßiger nicht. Deshalb erst ganz am Schluss und nur mit diesen Werten.</p>
+  <p class="sum"><span>Kosten: <strong>ca. 2,8 div für Runen, dazu der Hammer</strong></span><span>Danach: <strong data-st="3">ca. 674k</strong></span></p>
+  <p>The Hammer of Faith hat viel Physical Damage, gibt aber keine Skill-Level und schlägt 10 % langsamer. Beim neuen zählen deshalb nur zwei Dinge: + Melee Skills und die Physical DPS. Ein einzelner hoher Roll reicht nicht.</p>
   <ul class="todo">
-    <li><label><input type="checkbox" data-id="res"><span class="art"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1J1YnlSaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4f0e6f99c1/RubyRing.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="t"><strong>Vorher 5 % Fire und 4 % Lightning Res holen</strong><small>Am einfachsten über einen Ring: Ruby Ring wie jetzt, aber mit etwas Lightning Res dazu. Rarity und Life Leech sollen drauf bleiben.</small></span><span class="gain"></span></label>
-      <div class="card"><div class="ch"><span class="art"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1J1YnlSaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4f0e6f99c1/RubyRing.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><p><strong>Ruby Ring</strong><br>Das suchst du</p></div>
-        <h3>Muss drauf sein</h3><ul><li>34 % Fire Resistance, Grundwert mitgezählt</li><li>4 % Lightning Resistance</li><li>18 % Chaos Resistance</li><li>Leech Physical Attack Damage as Life</li><li>15 % increased Rarity of Items found</li></ul>
-        <h3>Für den Schaden</h3><ul><li>Adds Physical Damage to Attacks</li></ul>
-        <h3>Gut, wenn noch Platz ist</h3><ul><li>Maximum Life</li></ul>
-        <p class="cn">Ersetzt Cataclysm Band, das dir 18 % Chaos Res gibt. Ein Wert „to all Elemental Resistances“ ab 5 % deckt Fire und Lightning auf einmal ab.</p>
-        <p class="buy"><a href="https://www.pathofexile.com/trade2/search/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22type%22%3A%22Ruby%20Ring%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A34%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_lightning_resistance%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_chaos_resistance%22%2C%22value%22%3A%7B%22min%22%3A18%7D%7D%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2557965901%22%7D%2C%7B%22id%22%3A%22fractured.stat_2557965901%22%7D%2C%7B%22id%22%3A%22desecrated.stat_2557965901%22%7D%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3917489142%22%2C%22value%22%3A%7B%22min%22%3A12%7D%7D%2C%7B%22id%22%3A%22fractured.stat_3917489142%22%2C%22value%22%3A%7B%22min%22%3A12%7D%7D%2C%7B%22id%22%3A%22desecrated.stat_3917489142%22%2C%22value%22%3A%7B%22min%22%3A12%7D%7D%2C%7B%22id%22%3A%22crafted.stat_3917489142%22%2C%22value%22%3A%7B%22min%22%3A12%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.ring%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%7D%7D%7D" target="_blank" rel="noopener noreferrer" class="main">Genau so suchen</a><a href="https://www.pathofexile.com/trade2/search/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A34%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_lightning_resistance%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_chaos_resistance%22%2C%22value%22%3A%7B%22min%22%3A12%7D%7D%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3917489142%22%2C%22value%22%3A%7B%22min%22%3A8%7D%7D%2C%7B%22id%22%3A%22fractured.stat_3917489142%22%2C%22value%22%3A%7B%22min%22%3A8%7D%7D%2C%7B%22id%22%3A%22desecrated.stat_3917489142%22%2C%22value%22%3A%7B%22min%22%3A8%7D%7D%2C%7B%22id%22%3A%22crafted.stat_3917489142%22%2C%22value%22%3A%7B%22min%22%3A8%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.ring%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%7D%7D%7D" target="_blank" rel="noopener noreferrer">Großzügiger suchen</a></p></div>
-    </li>
-    <li><label><input type="checkbox" data-id="maul" data-f="1.105"><span class="art tall"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvQmFzZXR5cGVzLzJITWFjZTEzIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8362b58a38/2HMace13.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="t"><strong>Rare Giant Maul statt The Hammer of Faith</strong><small>Du verlierst 10 % auf alle Elemental Resistances und den Shrine-Buff. Fire und Lightning fallen damit unter 75 %, das musst du vorher auffangen.</small></span><span class="gain">+10 %</span></label>
-      <div class="card"><div class="ch"><span class="art tall"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvQmFzZXR5cGVzLzJITWFjZTEzIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8362b58a38/2HMace13.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><p><strong>Giant Maul</strong><br>Das suchst du</p></div>
-        <h3>Muss drauf sein</h3><ul><li>+5 to Level of all Melee Skills</li><li>170 % increased Physical Damage</li></ul>
-        <h3>Für den Schaden</h3><ul><li>Adds 20 to 35 Physical Damage</li><li>Increased Attack Speed</li></ul>
-        <p class="cn">Mit zwei Greater Iron Runes und 20 % Qualität sollte etwa 448 bis 672 Physical Damage dranstehen. Unter 410 bis 610 lohnt der Tausch nicht. Andere Grundtypen brauchen mehr Str, als du hast.</p>
-        <p class="buy"><a href="https://www.pathofexile.com/trade2/search/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22type%22%3A%22Giant%20Maul%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22fractured.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22desecrated.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1509134228%22%2C%22value%22%3A%7B%22min%22%3A170%7D%7D%2C%7B%22id%22%3A%22fractured.stat_1509134228%22%2C%22value%22%3A%7B%22min%22%3A170%7D%7D%2C%7B%22id%22%3A%22desecrated.stat_1509134228%22%2C%22value%22%3A%7B%22min%22%3A170%7D%7D%2C%7B%22id%22%3A%22crafted.stat_1509134228%22%2C%22value%22%3A%7B%22min%22%3A170%7D%7D%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1940865751%22%7D%2C%7B%22id%22%3A%22fractured.stat_1940865751%22%7D%2C%7B%22id%22%3A%22desecrated.stat_1940865751%22%7D%2C%7B%22id%22%3A%22crafted.stat_1940865751%22%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.twomace%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%7D%7D%7D" target="_blank" rel="noopener noreferrer" class="main">Genau so suchen</a><a href="https://www.pathofexile.com/trade2/search/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22type%22%3A%22Giant%20Maul%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22fractured.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22desecrated.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1509134228%22%2C%22value%22%3A%7B%22min%22%3A120%7D%7D%2C%7B%22id%22%3A%22fractured.stat_1509134228%22%2C%22value%22%3A%7B%22min%22%3A120%7D%7D%2C%7B%22id%22%3A%22desecrated.stat_1509134228%22%2C%22value%22%3A%7B%22min%22%3A120%7D%7D%2C%7B%22id%22%3A%22crafted.stat_1509134228%22%2C%22value%22%3A%7B%22min%22%3A120%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.twomace%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%7D%7D%7D" target="_blank" rel="noopener noreferrer">Großzügiger suchen</a></p></div>
+    <li><label><input type="checkbox" data-id="runen"><span class="art two"><img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneFire.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneLightning.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="t"><strong>Vorher: drei Perfect Runes für Fire und Lightning Res</strong><small>Helm: zwei Perfect Desert Runes statt der beiden Greater, je ca. 0,9 div. Rüstung: Perfect Storm Rune statt der Greater, ca. 1,1 div.</small><small>Der alte Hammer gibt dir 10 % auf alle Elemental Resistances. Ohne ihn fehlen 5 % Fire und 4 % Lightning, und genau das gleichen die Runen aus.</small><small>Deinen Cataclysm Band behältst du. Er hat 34 % Rarity, den höchstmöglichen Physical Damage, Life Leech und 18 % Chaos Res. Einen besseren findest du kaum.</small></span><span class="gain"></span></label></li>
+    <li><label><input type="checkbox" data-id="maul"><span class="art tall"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvQmFzZXR5cGVzLzJITWFjZTEzIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8362b58a38/2HMace13.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="t"><strong>Rare Giant Maul statt The Hammer of Faith</strong><small>Du verlierst 10 % auf alle Elemental Resistances und den Shrine-Buff. Kauf deshalb zuerst die Runen.</small><small>Nimm nur einen Giant Maul. Andere Grundtypen brauchen mehr Str, als du hast.</small></span><span class="gain">+12 %</span></label>
+      <div class="tiers" data-for="maul"><fieldset class="seg"><legend>Preisklasse: Giant Maul</legend><label><input type="radio" name="t-maul" value="b" checked><span>Budget<small>+12 %</small></span></label><label><input type="radio" name="t-maul" value="t"><span>Teuer<small>+35 %</small></span></label><label><input type="radio" name="t-maul" value="p"><span>Perfekt<small>+67 %</small></span></label></fieldset>
+      <div class="card" data-t="b"><div class="ch"><span class="art tall"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvQmFzZXR5cGVzLzJITWFjZTEzIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8362b58a38/2HMace13.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><p><strong>Giant Maul</strong><br>Budget</p></div>
+        <h3>Muss drauf sein</h3><ul><li>+4 to Level of all Melee Skills</li><li>500 Physical DPS bei 20 % Qualität</li></ul>
+        <h3>So kann das aussehen</h3><ul><li>140 % increased Physical Damage und Adds 35 to 55</li></ul>
+        <p class="cn">Danach wieder Jiquani's Soul Core of Quaking und eine Greater Iron Rune einsetzen, zusammen ca. 0,6 div. Beides ist eingerechnet. Unter 450 ist dein jetziger Hammer besser.</p>
+        <p class="buy"><a href="https://www.pathofexile.com/trade2/search/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22type%22%3A%22Giant%20Maul%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%2C%7B%22id%22%3A%22fractured.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%2C%7B%22id%22%3A%22desecrated.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3035140377%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%2C%7B%22id%22%3A%22fractured.stat_3035140377%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%2C%7B%22id%22%3A%22crafted.stat_3035140377%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.twomace%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22pdps%22%3A%7B%22min%22%3A500%7D%7D%7D%7D%7D%7D" target="_blank" rel="noopener noreferrer" class="main">Im Trade suchen</a></p></div>
+      <div class="card" data-t="t"><div class="ch"><span class="art tall"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvQmFzZXR5cGVzLzJITWFjZTEzIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8362b58a38/2HMace13.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><p><strong>Giant Maul</strong><br>Teuer</p></div>
+        <h3>Muss drauf sein</h3><ul><li>+5 to Level of all Melee Skills</li><li>560 Physical DPS bei 20 % Qualität</li></ul>
+        <h3>So kann das aussehen</h3><ul><li>155 % increased Physical Damage und Adds 40 to 66</li></ul>
+        <p class="cn">Danach wieder Jiquani's Soul Core of Quaking und eine Greater Iron Rune einsetzen, zusammen ca. 0,6 div. Beides ist eingerechnet.</p>
+        <p class="buy"><a href="https://www.pathofexile.com/trade2/search/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22type%22%3A%22Giant%20Maul%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22fractured.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22desecrated.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3035140377%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22fractured.stat_3035140377%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22crafted.stat_3035140377%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.twomace%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22pdps%22%3A%7B%22min%22%3A560%7D%7D%7D%7D%7D%7D" target="_blank" rel="noopener noreferrer" class="main">Im Trade suchen</a></p></div>
+      <div class="card" data-t="p"><div class="ch"><span class="art tall"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvQmFzZXR5cGVzLzJITWFjZTEzIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8362b58a38/2HMace13.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><p><strong>Giant Maul</strong><br>Perfekt</p></div>
+        <h3>Muss drauf sein</h3><ul><li>+5 to Level of all Melee Skills</li><li>700 Physical DPS bei 20 % Qualität</li></ul>
+        <h3>So kann das aussehen</h3><ul><li>170 % increased Physical Damage, Adds 43 to 72 und 16 % Attack Speed</li></ul>
+        <p class="cn">Danach wieder Jiquani's Soul Core of Quaking und eine Greater Iron Rune einsetzen, zusammen ca. 0,6 div. Beides ist eingerechnet.</p>
+        <p class="buy"><a href="https://www.pathofexile.com/trade2/search/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22type%22%3A%22Giant%20Maul%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22fractured.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22desecrated.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3035140377%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22fractured.stat_3035140377%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22crafted.stat_3035140377%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.twomace%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22pdps%22%3A%7B%22min%22%3A700%7D%7D%7D%7D%7D%7D" target="_blank" rel="noopener noreferrer" class="main">Im Trade suchen</a></p></div>
+    </div>
     </li>
     <li><label><input type="checkbox" data-id="axe"><span class="art"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvU2lsdmVyVW5pcXVlQ2hhcm0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b1ede8589d/SilverUniqueCharm.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="t"><strong>Luxus: The Fall of the Axe statt Golden Charm</strong><small>Ca. 6 div. Gibt Onslaught, also mehr Angriffs- und Lauftempo, sobald dich etwas verlangsamt. Atzenburg trägt ihn. Für Maps bleibt der Golden Charm besser, wenn dir Rarity wichtiger ist.</small></span><span class="gain"></span></label>
       <p class="buy"><a href="https://www.pathofexile.com/trade2/search/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22name%22%3A%22The%20Fall%20of%20the%20Axe%22%2C%22type%22%3A%22Silver%20Charm%22%7D%7D" target="_blank" rel="noopener noreferrer">The Fall of the Axe suchen</a></p>
@@ -264,7 +299,7 @@ footer::before{content:"";display:block;border-top:2px solid var(--line);margin-
 </main>
 
 <footer>
-  <p>Stand: 16.12.2026. Alle Prozente gelten für Sunder und sind nach der Formel von poe.ninja gerechnet, nicht im Spiel getestet. Sie gelten, solange du Surrounded bist und volle Rage hast. Die Resis sind die von poe.ninja plus 15 % aus deinen Quest-Belohnungen. Die Leiste warnt, wenn Fire, Cold oder Lightning unter 75 % fallen oder Chaos unter deine jetzigen 72 %. Sieh nach jedem Tausch im Spiel nach. Preise von poe.ninja ändern sich schnell.</p>
+  <p>Stand: 16.12.2026. Alle Prozente gelten für Sunder und sind nach der Formel von poe.ninja gerechnet, nicht im Spiel getestet. Sie gelten, solange du Surrounded bist und volle Rage hast. Die Resis sind die von poe.ninja plus 15 % aus deinen Quest-Belohnungen. Die Leiste warnt, wenn Fire, Cold oder Lightning unter 75 % fallen oder Chaos unter deine jetzigen 72 %. Sieh nach jedem Tausch im Spiel nach. Preise von poe.ninja ändern sich schnell. Ob es zu jeder Suche gerade Angebote gibt, ist nicht geprüft.</p>
   <p>Verglichen mit fünf Sunder-Titans, darunter TankerHangNang und Atzenburg.</p>
   <p>Fan-Seite, nicht von Grinding Gear Games. Die Item- und Gem-Bilder gehören Grinding Gear Games und werden von den Bildservern des Spiels und von poe2db geladen.</p>
 </footer>
@@ -274,20 +309,20 @@ footer::before{content:"";display:block;border-top:2px solid var(--line);margin-
 
 <script>
 (function(){
-  var KEY="senfdeckel-plan",boxes=[].slice.call(document.querySelectorAll('.todo input')),done={};
+  var KEY="senfdeckel-plan",boxes=[].slice.call(document.querySelectorAll('.todo input[data-id]')),done={};
   try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
   function on(id){return boxes.some(function(b){return b.dataset.id===id&&b.checked})}
   // Werte im Spiel (Quest-Belohnungen mitgezählt), Schritte mit den Zielwerten der Karten
-  var BASE={"f":80,"c":73,"l":81,"ch":72,"s":330,"d":54,"i":34},FX={"cold":{"c":18},"tree":{"s":5},"maul":{"f":-10,"c":-10,"l":-10},"res":{"f":5,"l":4}};
+  var BASE={"f":80,"c":73,"l":81,"ch":72,"s":330,"d":54,"i":34},FX={"cold":{"c":18},"tree":{"s":5},"runen":{"f":8,"l":4}};
   // [Name, Schlüssel, Minimum, Einheit, Hinweis] – Hinweis: Text oder [[Schritt erledigt, Text], ..., Text]
-  var ROWS=[["Fire","f",75," %",[["res","noch etwas Fire Res auf Ring oder Handschuhen"],"erst den neuen Ring aus Stufe 3"]],["Cold","c",75," %","Greater Glacial Rune in die Rüstung"],["Lightning","l",75," %",[["res","noch etwas Lightning Res auf Ring oder Handschuhen"],"erst den neuen Ring aus Stufe 3"]],["Chaos","ch",72," %","Soul Core of Tacati in ein Rüstungsteil"],["Str","s",324,"","einen Attributpunkt auf Str"],["Dex","d",54,"","einen Attributpunkt auf Dex"],["Int","i",30,"","einen Attributpunkt auf Int"]];
+  var ROWS=[["Fire","f",75," %",[["runen","noch etwas Fire Res auf Ring oder Handschuhen"],"erst die Perfect Runes aus Stufe 3"]],["Cold","c",75," %","Greater Glacial Rune in die Rüstung"],["Lightning","l",75," %",[["runen","noch etwas Lightning Res auf Ring oder Handschuhen"],"erst die Perfect Runes aus Stufe 3"]],["Chaos","ch",72," %","Soul Core of Tacati in ein Rüstungsteil"],["Str","s",324,"","einen Attributpunkt auf Str"],["Dex","d",54,"","einen Attributpunkt auf Dex"],["Int","i",30,"","einen Attributpunkt auf Int"]];
   function tipp(h){if(typeof h==='string')return h;for(var i=0;i<h.length;i++){if(typeof h[i]==='string')return h[i];if(on(h[i][0]))return h[i][1]}return ''}
   function werte(){
     var v={},k,x;for(k in BASE)v[k]=BASE[k];
-    for(x in FX)if(on(x))for(k in FX[x])v[k]+=FX[x][k];
+    boxes.forEach(function(b){if(!b.checked)return;x=t(b.dataset.id);x=x&&x.fx||FX[b.dataset.id];for(k in x)v[k]+=x[k]});
     var ul=document.getElementById('vals'),bad=[];ul.textContent='';
     ROWS.forEach(function(r){var w=v[r[1]],min=r[2]&&r[2].push?(on(r[2][0])?r[2][1]:r[2][2]):r[2],low=min!==null&&w<min,li=document.createElement('li'),b=document.createElement('b');
-      if(low){li.className='low';bad.push(r[0]+' fehlt '+(min-w)+r[3]+': '+tipp(r[4]))}
+      if(low){li.className='low';bad.push(r[0]+' fehlt '+(min-w)+r[3]+': '+tipp(r[4]).replace('einen Attributpunkt',min-w>5?Math.ceil((min-w)/5)+' Attributpunkte':'einen Attributpunkt'))}
       b.textContent=w+r[3];li.appendChild(document.createTextNode(r[0]+' '));li.appendChild(b);ul.appendChild(li)});
     var m=document.getElementById('msg');m.className=bad.length?'low':'';
     m.textContent=bad.length?bad.join('. ')+'.':"Resis voll, Attribute reichen.";
@@ -296,10 +331,41 @@ footer::before{content:"";display:block;border-top:2px solid var(--line);margin-
   var tog=document.getElementById('tog');
   tog.addEventListener('click',function(){var o=tog.getAttribute('aria-expanded')!=='true';tog.setAttribute('aria-expanded',o);document.querySelector('.meter').classList.toggle('open',o);werte()});
   window.addEventListener('resize',werte);
-  function update(){
-    var d=311.995,n=0;
-    boxes.forEach(function(b){if(b.checked){n++;d*=+(b.dataset.f||1)}});
+  var TI={"prism":{"t":{"f":1.077,"g":"+8 %"},"p":{"f":1.161,"g":"+16 %"}},"maul":{"b":{"f":1.12,"g":"+12 %","fx":{"f":-10,"c":-10,"l":-10}},"t":{"f":1.35,"g":"+35 %","fx":{"f":-10,"c":-10,"l":-10}},"p":{"f":1.67,"g":"+67 %","fx":{"f":-10,"c":-10,"l":-10}}}},sel={},ZIEL=522;
+  function t(id){return TI[id]&&TI[id][sel[id]]}
+  function klasse(id,k){var T=TI[id];return {b:['b','t','p'],t:['t','b','p'],p:['p','t','b']}[k].filter(function(x){return T[x]})[0]}
+  function fak(b,on){var x=t(b.dataset.id);return !x?+(b.dataset.f||1):x.o&&!on(x.n)?x.o:x.f}
+  var stufe={};[].forEach.call(document.querySelectorAll('.stage'),function(s,i){[].forEach.call(s.querySelectorAll('.todo input[data-id]'),function(b){stufe[b.dataset.id]=i+1})});
+  function leiter(){
+    var R=[].slice.call(document.querySelectorAll('.ladder [data-st]')),W=R.map(function(r){return schaden(function(id){return stufe[id]<=+r.dataset.st})}),m=Math.max.apply(null,W.concat(ZIEL));
+    R.forEach(function(r,i){r.style.setProperty('--to',(W[i]/m*100).toFixed(1));r.querySelector('b').textContent=Math.round(W[i])+'k'});
+    [].forEach.call(document.querySelectorAll('.ladder [data-v]'),function(r){var v=r.dataset.v.split(' ');if(v[1])r.style.setProperty('--from',(v[0]/m*100).toFixed(1));r.style.setProperty('--to',((v[1]||v[0])/m*100).toFixed(1))});
+    [].forEach.call(document.querySelectorAll('.sum [data-st]'),function(e){R.forEach(function(r,i){if(r.dataset.st===e.dataset.st)e.textContent='ca. '+Math.round(W[i])+'k'})});
+  }
+  function zeig(){
+    var A=document.querySelectorAll('[name=t-alle]'),id;
+    for(id in TI){var box=document.querySelector('.tiers[data-for="'+id+'"]');
+      [].forEach.call(box.querySelectorAll('.card'),function(c){c.hidden=c.dataset.t!==sel[id]});
+      [].forEach.call(box.querySelectorAll('.seg input'),function(r){r.checked=r.value===sel[id]});
+      box.parentNode.querySelector('.gain').textContent=t(id).g}
+    [].forEach.call(A,function(r){r.checked=Object.keys(TI).every(function(id){return sel[id]===klasse(id,r.value)})});
+  }
+  function wahl(id,k){sel[id]=klasse(id,k);done['t:'+id]=sel[id]}
+  function sichern(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+  Object.keys(TI).forEach(function(id){sel[id]=klasse(id,done['t:'+id]||'b')});
+  document.addEventListener('change',function(e){var n=e.target.name||'';if(n.indexOf('t-'))return;
+    if(n==='t-alle')Object.keys(TI).forEach(function(id){wahl(id,e.target.value)});else wahl(n.slice(2),e.target.value);
+    sichern();update()});
+  // Schaden für die Schritte, die on(id) gelten lässt
+  function schaden(on){
+    var d=311.995;
+    boxes.forEach(function(b){if(on(b.dataset.id))d*=fak(b,on)});
     
+    return d;
+  }
+  function update(){
+    var d=schaden(on),n=boxes.filter(function(b){return b.checked}).length;
+    zeig();leiter();
     document.getElementById('dmg').textContent='ca. '+Math.round(d)+'k';
     document.getElementById('cnt').textContent=n+' von '+boxes.length+' erledigt';
     werte();
